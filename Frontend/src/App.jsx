@@ -2,6 +2,8 @@
 import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
 import Summary from "./files/Summary/Summary.jsx";
 import MCQ from "./files/mcq/mcq.jsx";
+import Lang from "./files/language converter/Lang.jsx";
+import EntranceMCQ from "./files/entrancemcq/EntranceMCQ.jsx";
 
 function App() {
   return (
@@ -18,14 +20,16 @@ function App() {
           <NavLink to="/summary" className={({ isActive }) => isActive ? "tool-link active" : "tool-link"}>
             Summary
           </NavLink>
-          <NavLink to="/grammar-correction" className="tool-link">
-            Grammar Correction
+          <NavLink to="/entrance-mcq" className="tool-link">
+          EnranceMCQ
           </NavLink>
         </nav>
       </header>
       <Routes>
         <Route path="/" element={<MCQ />} />
         <Route path="/summary" element={<Summary />} />
+        <Route path="/language-convert" element={<Lang />} />
+        <Route path="/entrance-mcq" element={<EntranceMCQ />} />
       </Routes>
     </BrowserRouter>
   );

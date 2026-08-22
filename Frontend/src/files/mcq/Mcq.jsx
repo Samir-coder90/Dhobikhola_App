@@ -2,6 +2,7 @@ import React from 'react'
 import {useState} from 'react'
 import { ToastContainer, toast } from 'react-toastify';
 
+
 const MCQ = () => {
   const [file, setFile] = useState(null)
   const [selectedAnswer, setSelectedAnswer] = useState({})
@@ -90,9 +91,11 @@ autoClose: 1000});
           ))}</ul>
       </div>
     ))}
-    {score>=1&& (  <div>
+    {score>=1 && (  <div>
     <p>Score: {score}</p>
-    <button onClick={()=>{setScore(0); setSelectedAnswer({}); generateMCQs()}}>Reset</button>
+    <button onClick={()=>{setScore(0); setSelectedAnswer({});generateMCQs()}}>Reset</button>
+     {loading && <p>Loading...</p>}
+
     </div>)}
     <ToastContainer/>
   
